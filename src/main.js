@@ -8,9 +8,19 @@
   Список із завданнями має бути доступним після перезавантаження сторінки.
 
   Розмітка картки задачі
-  <li class="task-list-item">
-      <button class="task-list-item-btn">Delete</button>
-      <h3>Заголовок</h3>
-      <p>Текст</p>
-  </li>
+e
 */
+import refs from './js/refs';
+import localStorageApi from './js/local-storage-api';
+import { handleAddTask, handleDeleteTask } from './js/tasks';
+import { insertMultipleTaskMarkups } from './js/render-tasks';
+import { handleThemeToggle } from './js/theme-switcher';
+import { initTheme } from './js/theme-switcher';
+
+initTheme();
+localStorageApi.initTasks();
+insertMultipleTaskMarkups(localStorageApi.getTasks());
+
+refs.taskFormEl.addEventListener('submit', handleAddTask);
+refs.taskListEl.addEventListener('click', handleDeleteTask);
+refs.changeTheme.addEventListener('click', handleThemeToggle);
